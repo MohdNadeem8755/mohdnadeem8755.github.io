@@ -1,0 +1,4 @@
+const DB='nadeem-portfolio-editor',STORE='draft';
+async function database(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(Error('Browser draft storage is unavailable.'))})}
+export async function getDraft(){const db=await database();try{return await new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).get('current');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{db.close()}}
+export async function saveDraft(d){const db=await database();try{await new Promise((resolve,reject)=>{const t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(d,'current');t.oncomplete=resolve;t.onerror=()=>reject(Error('Could not save draft. Download a backup before leaving.'));t.onabort=t.onerror})}finally{db.close()}}

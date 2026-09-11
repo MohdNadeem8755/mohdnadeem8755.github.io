@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "resume": {
+    "url": "./Mohd-Nadeem-CV.pdf",
+    "title": "Mohd Nadeem CV"
+  },
+  "skills": [
+    {
+      "title": "Programming",
+      "items": "Python, C++, Java, C"
+    },
+    {
+      "title": "Machine learning",
+      "items": "Scikit-learn, Random Forest, PCA & LDA, PSO, Predictive modeling"
+    },
+    {
+      "title": "Data & visualization",
+      "items": "Pandas, NumPy, Matplotlib, Seaborn, Power BI, SQL / MySQL"
+    },
+    {
+      "title": "Software foundations",
+      "items": "Data structures & algorithms, Object-oriented programming, Git & GitHub, Streamlit, Jupyter Notebook"
+    },
+    {
+      "title": "Working together",
+      "items": "Problem-solving, Teamwork, Adaptability, Decision-making"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Generative AI with Snowflake",
+      "issuer": "Snowflake",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_completed-generative-ai-with-snowflake-certificate-activity-7502450938536857600-1suI",
+      "date": "",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Oracle Cloud AI Foundations Associate",
+      "issuer": "Oracle",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_proud-oracle-cloud-ai-foundations-associate-activity-7502276935528648704-mRyu",
+      "date": "",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Oracle Cloud / OCI Certificate",
+      "issuer": "Oracle",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_oracle-oraclecloud-oci-activity-7502277434394861568-hrAj",
+      "date": "",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Master Data Structures & Algorithms: Build, Optimize, and Solve",
+      "issuer": "Lovely Professional University",
+      "date": "Aug 2026",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_data-structures-algorithms-summer-training-activity-7500569479031136258-lV5N",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Complete Database & SQL Masterclass: RDBMS and Practical SQL",
+      "issuer": "Udemy",
+      "date": "Aug 2026",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_completed-database-sql-masterclass-dbms-activity-7500567472450990080-tNWl",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Programming in Java",
+      "issuer": "Neo Colab",
+      "date": "May 2026",
+      "url": "",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Programming Using C++",
+      "issuer": "Infosys",
+      "date": "Dec 2025",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_completed-programming-using-c-certification-activity-7416129570631786496-90rJ",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Fundamentals of Software Testing",
+      "issuer": "Skillera",
+      "date": "Mar 2025",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_softwaretesting-learningjourney-certification-activity-7316461066123628545-DBck",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Basic to Beyond Python",
+      "issuer": "CSE Pathshala",
+      "date": "Jan 2025",
+      "url": "",
+      "linkLabel": "View certificate post"
+    },
+    {
+      "title": "Data Science Program Completion",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_successfully-completed-my-data-science-activity-7366108350054400000-6E1n",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    },
+    {
+      "title": "Data Science Mentorship Program",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_data-science-mentorship-program-completion-activity-7359897079768403969-A5VV",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    },
+    {
+      "title": "C Programming Foundations",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_built-strong-foundations-in-c-programming-activity-7332281549112909825-xMXd",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    },
+    {
+      "title": "Course Completion",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_i-feel-proud-to-complete-this-course-and-activity-7289531884903055360-oAQq",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    },
+    {
+      "title": "17-hour MOOC Course",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_completed-17-hours-mooc-course-with-proctored-activity-7267969549302398976-lbic",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    },
+    {
+      "title": "Interview Skills",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_interview-skills-certificate-activity-7263420515615145984-Qhq3",
+      "issuer": "",
+      "date": "",
+      "linkLabel": "View completion post"
+    }
+  ],
+  "projects": [
+    {
+      "title": "GeneVISTA",
+      "status": "In progress",
+      "description": "An ongoing academic research project exploring how historical genetic evidence and phenotype-aware learning can forecast changes in uncertain variant classifications and prioritize rare disease candidates. Planned work includes temporal evidence graphs, survival analysis, hybrid machine learning, and future-only evaluation. Research and decision support only; not a diagnostic tool.",
+      "tags": "Python, ClinVar, HPO, Temporal graphs, Machine learning",
+      "url": "./GeneVISTA-Project-Report.pdf",
+      "linkLabel": "Read project report"
+    }
+  ],
+  "videos": [],
+  "uploads": [
+    {
+      "title": "GeneVISTA — project report",
+      "description": "Research scope, proposed architecture, dataset plan, evaluation strategy and development roadmap.",
+      "url": "./GeneVISTA-Project-Report.pdf"
+    }
+  ],
+  "updates": [
+    {
+      "title": "Data Science & Machine Learning Capstone",
+      "description": "A project update from my data science learning journey.",
+      "url": "https://www.linkedin.com/posts/mohd-nadeem-_datascience-machinelearning-capstoneproject-activity-7358601767892209666-8xIY"
+    }
+  ]
+}
