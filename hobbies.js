@@ -1,0 +1,2 @@
+import { interests } from './data.js';
+export function hobbiesSection(){return `<section class="section wrap" id="hobbies"><div class="section-head"><div><p class="section-kicker">05 / BEYOND THE DELIVERABLE</p><h2>Where curiosity takes me.</h2></div><span class="section-kicker">INTERESTS IN PRACTICE</span></div><div class="hobby-grid">${interests.map(([title,description],i)=>`<article class="hobby-card"><span class="hobby-num">0${i+1}</span><h3>${title}</h3><p>${description}</p></article>`).join('')}</div></section>`}
