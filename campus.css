@@ -71,3 +71,9 @@ body {background:#0c1b24}
 .walk,.speed {color:#eafaff;background:#1e3543db;border:1px solid #d6fbff65;border-radius:22px;padding:9px 15px}
 .speed {position:absolute;top:16px;left:16px;font:600 18px/1.2 monospace;font-variant-numeric:tabular-nums}
 @media(pointer:coarse),(max-width:760px){.driving .controls-hint{top:58px}.driving .controls-hint:after{content:'▲ Gas · ▼ Brake / reverse · ◀ ▶ Steer'}}
+
+.drive-guide {position:absolute;right:20px;bottom:18px;max-width:48%;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;padding:10px 14px;color:#f3ffff;background:#12252de8;border:1px solid #b5dfe366;border-radius:12px;font:12px/1.5 system-ui}
+.drive-guide kbd {font-weight:700;color:#b1f1df}
+.playing .drive-guide {display:none}
+@media(pointer:fine) and (min-width:761px){.driving .drive-guide{display:flex;max-width:90%;right:50%;transform:translateX(50%);width:max-content}.driving .controls-hint{display:none}}
+@media(pointer:coarse),(max-width:760px){.drive-guide{display:none}.driving .controls-hint:after{content:'◀ Left · ▶ Right · ▲ Gas · ▼ Brake / reverse'}.driving .pad button{outline:1px solid #b6ddd0}.driving .pad button:nth-child(2):after{content:'Left'}.driving .pad button:nth-child(4):after{content:'Right'}.driving .pad button:after{display:block;font-size:9px;line-height:10px}}

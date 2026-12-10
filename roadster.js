@@ -15,8 +15,38 @@ export function roadsterMesh() {
     for(const ring of [rings[0],rings.at(-1)])panel(...ring,paint,.86);
   }
   shell([[-1.89,.82,.36,.66],[-1.37,.96,.27,.82],[.56,.94,.27,.79],[1.61,.87,.31,.63],[1.88,.71,.37,.54]],0xf46938);
-  shell([[-1.18,.74,.76,.79],[-.61,.68,.77,1.28],[.13,.65,.77,1.30],[.77,.76,.76,.79]],0x274556,0x547f90);
-  shell([[-.62,.63,1.28,1.32],[.14,.61,1.30,1.34]],0xe56a39);
+  // Open cockpit keeps the seats, driver and wheel visible from the chase camera.
+  function oval(x,y,z,rx,ry,rz,color){
+    function vertex(row,col){
+      const lat=(row/8-.5)*Math.PI,lon=col*Math.PI/8;
+      return [x+rx*Math.cos(lat)*Math.cos(lon),y+ry*Math.sin(lat),z+rz*Math.cos(lat)*Math.sin(lon)];
+    }
+    for(let row=0;row<8;row++)for(let col=0;col<16;col++)
+      panel(vertex(row,col),vertex(row,col+1),vertex(row+1,col+1),vertex(row+1,col),color,.84+.14*Math.sin((row+.5)*Math.PI/16)+.04*Math.cos(col*.39));
+  }
+  shell([[-.92,.74,.78,.86],[.59,.72,.78,.84]],0x20282b);
+  for(const side of [-1,1]){
+    oval(side*.36,.98,-.5,.27,.32,.12,0x44434a);
+    oval(side*.36,1.24,-.51,.16,.13,.105,0x383940);
+    oval(side*.94,1,.38,.13,.07,.13,0xde6639);
+    oval(side*.79,.87,-.1,.10,.13,.77,0xef7447);
+  }
+  oval(.36,1.05,-.28,.23,.32,.145,0x345d68);
+  oval(.36,1.49,-.26,.145,.19,.14,0xb57b59);
+  oval(.36,1.61,-.29,.148,.105,.14,0x362e2c);
+  oval(.36,1.48,-.125,.04,.046,.033,0xb57b59);
+  for(const side of [-1,1]){
+    oval(.36+side*.19,1.12,-.15,.071,.10,.19,0x345d68);
+    oval(.36+side*.18,1.12,.06,.054,.06,.15,0xb57b59);
+    oval(.36+side*.17,1.17,.19,.057,.066,.06,0xb57b59);
+  }
+  function wheelPoint(i,radius){const a=i*Math.PI/12;return [.36+Math.cos(a)*radius,1.14+Math.sin(a)*radius,.21+Math.sin(a)*radius*.3];}
+  for(let i=0;i<24;i++)panel(wheelPoint(i,.22),wheelPoint(i+1,.22),wheelPoint(i+1,.187),wheelPoint(i,.187),0x25292d,1);
+  panel([.16,1.13,.21],[.56,1.13,.21],[.47,1.17,.22],[.26,1.17,.22],0x60676b,1);
+  // Low wind deflector, dashboard and rear tonneau.
+  shell([[.46,.66,.79,.95],[.69,.68,.77,.90]],0x37444d);
+  panel([-.71,.83,.69],[.71,.83,.69],[.66,1.10,.54],[-.66,1.10,.54],0x83aab5,.92);
+  shell([[-1.38,.81,.78,.84],[-.8,.75,.78,.90]],0xe66a3c);
   shell([[-1.88,.72,.35,.44],[-1.94,.73,.37,.44]],0x232c35);
   for(const s of [-1,1]){
     panel([s*.28,.56,-1.897],[s*.78,.56,-1.897],[s*.75,.65,-1.897],[s*.28,.65,-1.897],0xff4240,1);
@@ -50,7 +80,7 @@ export function drive(car,keys,dt,allowed){
   const sin=Math.sin(yaw),cos=Math.cos(yaw);
   const x=car.x+sin*car.speed*dt,z=car.z+cos*car.speed*dt;
   // Sample both axles and the centre so the body stops before entering an obstacle.
-  for(const side of [-.97,.97])for(const end of [-1.9,0,1.9]){
+  for(const side of [-.97,0,.97])for(const end of [-1.9,0,1.9]){
     if(!allowed(x+side*cos+end*sin,z-side*sin+end*cos)){car.speed=0;return;}
   }
   Object.assign(car,{x,z,yaw});

@@ -1,3 +1,4 @@
+import {gateMesh,stepGate,hitsHeadquarters} from './gate.js';
 import {roadsterMesh,drive} from './roadster.js';
 import {buildCampus} from './campus-mesh.js';
 
@@ -17,12 +18,18 @@ function createRenderer(canvas) {
     gl.attachShader(program,shader);gl.deleteShader(shader);
   }
   attach(gl.VERTEX_SHADER,`attribute vec3 position,color;
-    uniform vec3 vehicle; uniform vec3 eye; uniform vec2 angles; uniform float aspect;
+    uniform float windTime; uniform float foliage; uniform vec3 vehicle; uniform vec3 eye; uniform vec2 angles; uniform float aspect;
     varying vec3 tone; varying float distanceToEye;
     void main(){
       float turn=vehicle.z;
       vec3 p=vec3(cos(turn)*position.x+sin(turn)*position.z+vehicle.x,position.y,
         -sin(turn)*position.x+cos(turn)*position.z+vehicle.y)-eye;
+      if(foliage>.5){
+        float gust=sin(windTime*1.5+position.x*.36+position.z*.21);
+        float flutter=sin(windTime*3.3+position.z*2.6+position.y*1.2);
+        p.x+=(.060*gust+.024*flutter)*min(2.,position.y*.3);
+        p.z+=.038*gust; p.y+=.024*flutter;
+      }
       float s=sin(angles.x), c=cos(angles.x);
       float forward=s*p.x+c*p.z;
       float up=p.y*cos(angles.y)-forward*sin(angles.y);
@@ -39,26 +46,39 @@ function createRenderer(canvas) {
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const mesh=buildCampus(),buffer=gl.createBuffer();
-  const body=roadsterMesh();
-  const geometry=new Float32Array(mesh.solid.length+mesh.glass.length+body.length);
+  const body=roadsterMesh(),doors=gateMesh();
+  const doorStart=mesh.solid.length+mesh.glass.length+body.length;
+  const leafStart=doorStart+doors.length;
+  const geometry=new Float32Array(leafStart+mesh.leaves.length);
   geometry.set(mesh.solid);geometry.set(mesh.glass,mesh.solid.length);
   geometry.set(body,mesh.solid.length+mesh.glass.length);
+  geometry.set(doors,doorStart);geometry.set(mesh.leaves,leafStart);
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,geometry,gl.STATIC_DRAW);
   ['position','color'].forEach((name,i)=>{
     const loc=gl.getAttribLocation(program,name);
     gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,24,i*12);
   });
   const uniform=name=>gl.getUniformLocation(program,name);
-  const vehicle=uniform('vehicle');
+  const vehicle=uniform('vehicle'),wind=uniform('windTime'),foliage=uniform('foliage');
   const eye=uniform('eye'),angles=uniform('angles'),aspect=uniform('aspect'),opacity=uniform('opacity');
   gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
-  return (camera,w,h,car)=>{
+  return (camera,w,h,car,gates,seconds)=>{
     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(eye,camera.x,camera.y,camera.z);gl.uniform2f(angles,camera.yaw,camera.pitch);
     gl.uniform1f(aspect,w/h);
     gl.uniform1f(opacity,1);gl.drawArrays(gl.TRIANGLES,0,mesh.solid.length/6);
     gl.uniform3f(vehicle,car.x,car.z,car.yaw);
     gl.drawArrays(gl.TRIANGLES,(mesh.solid.length+mesh.glass.length)/6,body.length/6);
+    gl.uniform3f(vehicle,0,0,0);
+    gl.uniform1f(foliage,1);gl.uniform1f(wind,seconds);
+    gl.drawArrays(gl.TRIANGLES,leafStart/6,mesh.leaves.length/6);
+    gl.uniform1f(foliage,0);
+    stations.forEach((station,index)=>{
+      for(const side of [-1,1]){
+        gl.uniform3f(vehicle,station.x+side*(1.4+2.8*gates[index]),9.12,0);
+        gl.drawArrays(gl.TRIANGLES,doorStart/6,doors.length/6);
+      }
+    });
     gl.uniform3f(vehicle,0,0,0);
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     gl.depthMask(false);gl.uniform1f(opacity,.32);
@@ -82,12 +102,13 @@ export function mountWorld(hero) {
   const keys=new Set(), reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const walk=find('.walk'),speed=find('.speed'),hint=find('.controls-hint');
   const car={x:1.4,z:-5,yaw:-.3,speed:0};
+  const gates=stations.map(()=>0);
   let driving=false;
   let playing=false,near=null,drag=null,raf=0,visible=true,last=0;
   function allowed(x,z) {
     if(Math.abs(x)>20 || z< -15 || z>26)return false;
     if(Math.abs(x)<5.3 && z>15.2 && z<22.8)return false;
-    return !stations.some(s=>Math.abs(x-s.x)<4.65 && z>9.8 && z<18.2);
+    return !stations.some((s,i)=>hitsHeadquarters(x-s.x,z,gates[i]));
   }
   function move(dt) {
     if(driving){
@@ -96,7 +117,7 @@ export function mountWorld(hero) {
       let distance=1.9;
       for(let step=2.2;step<=5.31;step+=.3){
         const x=car.x-sin*step,z=car.z-cos*step;
-        if(stations.some(s=>Math.abs(x-s.x)<4.9&&z>9.6&&z<18.4))break;
+        if(stations.some((s,i)=>hitsHeadquarters(x-s.x,z,gates[i])))break;
         distance=step;
       }
       Object.assign(cam,{x:car.x-sin*distance,z:car.z-cos*distance,y:2.85,yaw:car.yaw,pitch:-.21});
@@ -115,7 +136,7 @@ export function mountWorld(hero) {
     updateStation(cam.x,cam.z,true);
   }
   function updateStation(x,z,stopped){
-    near=stopped ? stations.find(s=>Math.hypot(x-s.x,z-9)<5) : null;
+    near=stopped ? stations.find(s=>Math.abs(x-s.x)<4.6 && z>5 && z<18.6) : null;
     inspect.hidden=!near;
     if(near)inspect.textContent='Explore '+near.name+' ↗';
   }
@@ -124,13 +145,15 @@ export function mountWorld(hero) {
     raf=0;
     if(!visible||document.hidden)return;
     const dt=Math.min(.05,(time-last)/1000);last=time;
+    const visitor=driving?car:cam;
+    stations.forEach((station,i)=>{gates[i]=stepGate(gates[i],visitor.x-station.x,visitor.z,dt);});
     if(playing&&!dialog.open)move(dt);
     if(!playing&&!reduce.matches)cam.yaw=Math.sin(time*.00015)*.085;
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(!w||!h)return;
-    render(cam,w,h,car);
+    render(cam,w,h,car,gates,reduce.matches?0:time*.001);
     stations.forEach((s,i)=>{
-      const dx=s.x-cam.x,dz=14-cam.z,dy=8-cam.y;
+      const dx=s.x-cam.x,dz=14-cam.z,dy=11.5-cam.y;
       const forward=dx*Math.sin(cam.yaw)+dz*Math.cos(cam.yaw);
       const depth=forward*Math.cos(cam.pitch)+dy*Math.sin(cam.pitch);
       const px=w/2+(dx*Math.cos(cam.yaw)-dz*Math.sin(cam.yaw))*h*.775/depth;
