@@ -24,13 +24,57 @@ export function buildCampus() {
     }
   }
   box(0,-1,0,260,.95,260,0x526058);
-  // A continuous ridge silhouette surrounds the playable valley.
-  for(let i=0;i<92;i++) {
-    const a=i*2*Math.PI/92,rad=66+random()*32;
-    const x=Math.cos(a)*rad,z=Math.sin(a)*rad,h=11+random()*23,r=10+random()*15;
-    cone(x,-2,z,r,h, i%2?0x7e8197:0x95869a);
-    cone(x,h*.66-2,z,r*.34,h*.34+.06,0xe3cfc9);
+  // One continuous surface carries both rock and snow. Each shared vertex
+  // has the same position and colour on both sides of a triangle edge.
+  function mountainPoint(angle, t) {
+    const wave = Math.sin;
+    const ridge = .62 + .07 * wave(5 * angle + .7) + .035 * wave(11 * angle);
+    const crest = 24 + 6 * wave(3 * angle - 1) + 5 * wave(7 * angle)
+      + 3.6 * wave(13 * angle + 2) + 2 * wave(19 * angle - .8);
+    const radius = 43 + 66 * t + 3 * wave(4 * angle) + 2 * wave(9 * angle);
+    const profile = Math.max(0, 1 - Math.abs(t - ridge) / (t < ridge ? ridge : 1 - ridge));
+    const gullies = Math.abs(wave(16 * angle + 2.1 * t + wave(5 * angle)))
+      + .38 * Math.abs(wave(29 * angle - 4 * t));
+    const height = -1 + crest * Math.pow(profile, 1.32)
+      - 5 * gullies * Math.sin(Math.PI * profile);
+    return [radius * Math.cos(angle), height, radius * Math.sin(angle)];
   }
+  const slices = 240, bands = 22;
+  const rings = [];
+  const clamp = x => Math.max(0, Math.min(1, x));
+  for (let band = 0; band <= bands; band++) {
+    const ring = [];
+    const t = band / bands;
+    for (let i = 0; i < slices; i++) {
+      const angle = i * Math.PI * 2 / slices;
+      const point = mountainPoint(angle,t);
+      const a = mountainPoint(angle + .002,t);
+      const b = mountainPoint(angle,Math.min(1,t + .002));
+      if (t === 1) {
+        const prev = mountainPoint(angle,t - .002);
+        for (let k = 0; k < 3; k++) b[k] = 2 * point[k] - prev[k];
+      }
+      const [ax,ay,az] = a.map((v,k) => v - point[k]);
+      const [bx,by,bz] = b.map((v,k) => v - point[k]);
+      const nx = ay*bz-az*by, ny = az*bx-ax*bz, nz = ax*by-ay*bx;
+      const length = Math.hypot(nx,ny,nz);
+      const light = .68 + .32 * Math.max(0,(.48*nx+.8*ny-.35*nz)/length);
+      const snow = clamp((point[1] - 18 + 5*(ny/length-.7) + 1.6*Math.sin(11*angle))/5);
+      const rock = clamp((point[1]-3)/10);
+      const base = [.27+.18*rock,.35+.10*rock,.32+.16*rock];
+      const colour = base.map((v,k) => light * (v + ([.90,.94,.96][k]-v)*snow));
+      ring.push([...point,...colour]);
+    }
+    rings.push(ring);
+  }
+  for (let j = 0; j < bands; j++) {
+    for (let i = 0; i < slices; i++) {
+      const next = (i+1)%slices;
+      const a = rings[j][i], b = rings[j][next], c = rings[j+1][next], d = rings[j+1][i];
+      vertices.push(...a,...b,...c,...a,...c,...d);
+    }
+  }
+  seed = 282124697; // Keep the established forest and courtyard layout.
   for(let i=0;i<560;i++) {
     const x=(random()-.5)*120,z=(random()-.5)*120;
     if(Math.abs(x)<23 && z>-17 && z<29)continue;
