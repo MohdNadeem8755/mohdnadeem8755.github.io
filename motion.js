@@ -3,6 +3,13 @@ export function initializeMotion() {
   const sections = document.querySelector('#sections');
   // Each stage limits how long its page can stay pinned.
   sections.replaceWith(...sections.children);
+  // Keep supporting rows with the chapter they describe.
+  const extras = main.querySelector('.extra-projects');
+  const projects = main.querySelector('#projects');
+  if (projects && extras) projects.append(extras);
+  const band = main.querySelector('.band');
+  const about = main.querySelector('#about');
+  if (band && about) about.prepend(band);
   const pages = Array.from(main.children, content => {
     const page = document.createElement('div');
     page.className = 'depth-page';
@@ -28,7 +35,7 @@ export function initializeMotion() {
       const layer = item.page;
       layer.style.opacity = fraction ? String(1 - fraction) : '';
       layer.style.transform = fraction
-        ? 'perspective(1300px) translateZ(' + (-68 * fraction) + 'px) rotateX(' + (2 * fraction) + 'deg)'
+        ? 'perspective(1300px) translateZ(' + (-205 * fraction) + 'px) rotateX(' + (5 * fraction) + 'deg)'
         : '';
     }
   }

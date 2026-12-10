@@ -77,3 +77,28 @@ body {background:#0c1b24}
 .playing .drive-guide {display:none}
 @media(pointer:fine) and (min-width:761px){.driving .drive-guide{display:flex;max-width:90%;right:50%;transform:translateX(50%);width:max-content}.driving .controls-hint{display:none}}
 @media(pointer:coarse),(max-width:760px){.drive-guide{display:none}.driving .controls-hint:after{content:'◀ Left · ▶ Right · ▲ Gas · ▼ Brake / reverse'}.driving .pad button{outline:1px solid #b6ddd0}.driving .pad button:nth-child(2):after{content:'Left'}.driving .pad button:nth-child(4):after{content:'Right'}.driving .pad button:after{display:block;font-size:9px;line-height:10px}}
+
+/* Inset chapter surfaces reveal the space between the incoming and pinned pages. */
+#main {background:#060c14;isolation:isolate}
+.scroll-stage {position:relative;isolation:isolate}
+.scroll-stage .depth-page {
+  --paper:#142d37;--light:#325957;--rim:#94cfc0;
+  margin-inline:clamp(6px,1.6vw,28px);
+  min-height:94svh;
+  border:1px solid color-mix(in srgb,var(--rim) 48%,transparent);
+  border-top:3px solid var(--rim);
+  border-radius:clamp(18px,2.5vw,42px);
+  overflow:clip;
+  background:radial-gradient(ellipse at 5% 0%,var(--light),transparent 63%),var(--paper);
+  box-shadow:0 -14px 34px #04091180,0 -2px 7px #040911b8;
+  transform-origin:50% 35%;
+}
+.scroll-stage:nth-child(3n+2) .depth-page {--paper:#1b263e;--light:#39496a;--rim:#afbddf}
+.scroll-stage:nth-child(3n) .depth-page {--paper:#252039;--light:#473956;--rim:#cab2d3}
+.scroll-stage:first-child .depth-page {min-height:0;margin-inline:0;border:0;border-radius:0 0 26px 26px}
+.scroll-stage .depth-page:has(>.contact) {min-height:0}
+.scroll-stage .pass-section {min-height:inherit}
+.scroll-stage .section-head {align-items:flex-end}
+#projects>.extra-projects {padding-inline:0}
+#about>.band {margin-bottom:clamp(28px,5vw,64px);border-radius:14px}
+@media(max-width:600px){.scroll-stage .depth-page{border-radius:20px}.scroll-stage:first-child .depth-page{border-radius:0 0 20px 20px}}
