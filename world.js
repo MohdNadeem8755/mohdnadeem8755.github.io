@@ -140,10 +140,16 @@ export function mountWorld(hero) {
     inspect.hidden=!near;
     if(near)inspect.textContent='Explore '+near.name+' ↗';
   }
-  function schedule(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame);}
+  let scrolling = false, scrollTimer;
+  addEventListener('scroll', () => {
+    scrolling = true;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { scrolling = false; schedule(); }, 130);
+  }, {passive:true});
+  function schedule(){if(!raf&&visible&&!scrolling&&!document.hidden)raf=requestAnimationFrame(frame);}
   function frame(time) {
     raf=0;
-    if(!visible||document.hidden)return;
+    if(!visible||scrolling||document.hidden)return;
     const dt=Math.min(.05,(time-last)/1000);last=time;
     const visitor=driving?car:cam;
     stations.forEach((station,i)=>{gates[i]=stepGate(gates[i],visitor.x-station.x,visitor.z,dt);});
@@ -214,7 +220,7 @@ export function mountWorld(hero) {
   pad.onpointerdown=e=>{const button=e.target.closest('[data-key]');if(button){e.preventDefault();button.setPointerCapture(e.pointerId);keys.add(button.dataset.key);}};
   pad.addEventListener('lostpointercapture',e=>keys.delete(e.target.dataset.key));
   new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible)keys.clear();schedule();}).observe(hero);
+  new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(!visible)keys.clear();schedule();}).observe(hero.closest('.scroll-stage') || hero);
   document.addEventListener('visibilitychange',()=>{keys.clear();schedule();});
   reduce.addEventListener('change',schedule);
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();exitWorld();walk.hidden=enter.hidden=true;visible=false;});
