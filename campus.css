@@ -66,3 +66,8 @@ body {background:#0c1b24}
 .outline {color:var(--text);border-color:var(--line)}
 @media(max-width:600px){.campus-title{left:14px;bottom:18px;padding:18px}.campus-title h1{font-size:60px}.campus-title p{font-size:9px}.campus-actions{gap:9px}}
 @supports not (backdrop-filter:blur(1px)){.campus-title,.lab-info,.controls-hint{background:#203642ed}}
+
+.campus-actions {flex-wrap:wrap;gap:10px}
+.walk,.speed {color:#eafaff;background:#1e3543db;border:1px solid #d6fbff65;border-radius:22px;padding:9px 15px}
+.speed {position:absolute;top:16px;left:16px;font:600 18px/1.2 monospace;font-variant-numeric:tabular-nums}
+@media(pointer:coarse),(max-width:760px){.driving .controls-hint{top:58px}.driving .controls-hint:after{content:'▲ Gas · ▼ Brake / reverse · ◀ ▶ Steer'}}
