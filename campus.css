@@ -1,0 +1,38 @@
+.campus {position:relative; width:100%; min-height:400px; height:calc(100svh - 96px); overflow:hidden; isolation:isolate; color:#fff; background:linear-gradient(#31385a,#997185 52%,#f2bd91 70%,#403f4a 90%)}
+.landscape,.waypoints {position:absolute;inset:0;width:100%;height:100%}
+.campus-title {position:absolute;left:clamp(24px,6vw,100px);bottom:10%;z-index:1;text-shadow:0 2px 26px #111}
+.campus-title p,.lab-kind {font:600 11px/1.6 monospace;letter-spacing:.17em}
+.campus-title h1 {font:500 clamp(66px,8vw,136px)/.85 Georgia,serif;letter-spacing:-.075em;margin:18px 0 27px}
+.campus-title em {color:#ffe0a7;font-weight:normal}
+.campus-actions {display:flex;align-items:center;gap:22px}
+.campus-actions a {color:white;background:#1b1a20c9;padding:9px 14px;border-radius:22px;font-size:14px}
+.campus button {cursor:pointer}
+.enter,.inspect {background:#ffe6a9;color:#292329;border:0;border-radius:32px;padding:12px 22px;font-weight:700}
+.enter span {padding-left:14px}
+.waypoints {pointer-events:none;overflow:hidden}
+.waypoints span {position:absolute;left:0;top:0;color:#fff3d4;font:600 11px monospace;letter-spacing:.08em;background:#171a24da;border:1px solid #dfc5a766;padding:6px 9px;border-radius:3px;white-space:nowrap}
+.campus.playing .campus-title,.campus [hidden] {display:none}
+.playing .landscape {touch-action:none;cursor:grab}
+.playing .landscape:active {cursor:grabbing}
+.game-ui {position:absolute;inset:0;pointer-events:none}
+.game-ui button {pointer-events:auto;touch-action:none}
+.leave,.controls-hint,.pad button {color:white;background:#171a25db;border:1px solid #ffffff4d;border-radius:8px}
+.leave {position:absolute;right:15px;top:15px;padding:7px 14px}
+.controls-hint {position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:7px 14px;white-space:nowrap;font:12px monospace}
+.inspect {position:absolute;bottom:58px;left:50%;transform:translateX(-50%)}
+.pad {display:none;position:absolute;bottom:18px;left:15px;grid-template-columns:repeat(3,42px);gap:3px}
+.pad button {height:40px;user-select:none}
+.pad button:first-child {grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+.lab-info {width:min(440px,90vw);color:#f9f0df;background:#1d2329;padding:34px;border:1px solid #d8b77e;border-radius:14px}
+.lab-info::backdrop {background:#101318b8}
+.lab-info form {float:right}
+.lab-info form button {background:transparent;border:0;color:white;font-size:25px}
+.lab-info h2,.lab-info p {margin-bottom:18px}
+.pass-section {display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center;padding-block:65px}
+.pass-section h2 {margin-bottom:16px}
+@media(pointer:coarse),(max-width:760px){.pad{display:grid}.controls-hint{display:none}.inspect{bottom:24px;left:auto;right:12px;transform:none;max-width:50%}.pass-section{grid-template-columns:1fr}.campus{height:calc(100svh - 80px)}}
+
+.campus {background:radial-gradient(circle at 69% 27%,#fff3ce 0 2.5%,#ffdcc09c 2.7%,transparent 11%),linear-gradient(172deg,#53678b 0%,#ac93a4 33%,#e7bca5 53%,#c3a39c 70%,#757078 100%)}
+.campus-title:before {content:'';position:absolute;z-index:-1;inset:-22% -25%;background:radial-gradient(ellipse at 36% 56%,#141c27b3,transparent 72%);pointer-events:none}
+@media(pointer:coarse),(max-width:760px){.controls-hint{display:block;top:18px;bottom:auto;left:13px;transform:none;font-size:0;padding:6px 9px}.controls-hint:after{content:'Arrows to walk · Drag to look';font-size:10px}}

@@ -1,0 +1,78 @@
+// Static, flat-shaded landscape. All geometry is uploaded in a single vertex buffer.
+export function buildCampus() {
+  const vertices = [];
+  let seed = 5381;
+  function random() {seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296;}
+  function face(a,b,c,color,shade=1) {
+    const rgb = [16,8,0].map(shift => ((color >> shift) & 255) / 255 * shade);
+    for (const p of [a,b,c]) vertices.push(...p,...rgb);
+  }
+  function quad(a,b,c,d,color,shade=1) {face(a,b,c,color,shade);face(a,c,d,color,shade);}
+  function box(x,y,z,w,h,d,color) {
+    const l=x-w/2,r=x+w/2,n=z-d/2,f=z+d/2,t=y+h;
+    quad([l,t,n],[r,t,n],[r,t,f],[l,t,f],color,1.12);
+    quad([l,y,n],[r,y,n],[r,t,n],[l,t,n],color,.94);
+    quad([l,y,f],[r,y,f],[r,t,f],[l,t,f],color,.74);
+    quad([l,y,n],[l,y,f],[l,t,f],[l,t,n],color,.75);
+    quad([r,y,n],[r,y,f],[r,t,f],[r,t,n],color,.84);
+  }
+  function cone(x,y,z,r,h,color,sides=7) {
+    for(let i=0;i<sides;i++) {
+      const a=i*2*Math.PI/sides,b=(i+1)*2*Math.PI/sides;
+      face([x+Math.cos(a)*r,y,z+Math.sin(a)*r],[x,y+h,z],[x+Math.cos(b)*r,y,z+Math.sin(b)*r],color,.72+.26*Math.cos(a+1.2));
+    }
+  }
+  box(0,-1,0,260,.95,260,0x526058);
+  // A continuous ridge silhouette surrounds the playable valley.
+  for(let i=0;i<92;i++) {
+    const a=i*2*Math.PI/92,rad=66+random()*32;
+    const x=Math.cos(a)*rad,z=Math.sin(a)*rad,h=11+random()*23,r=10+random()*15;
+    cone(x,-2,z,r,h, i%2?0x7e8197:0x95869a);
+    cone(x,h*.66-2,z,r*.34,h*.34+.06,0xe3cfc9);
+  }
+  for(let i=0;i<560;i++) {
+    const x=(random()-.5)*120,z=(random()-.5)*120;
+    if(Math.abs(x)<23 && z>-17 && z<29)continue;
+    const h=2+random()*6;
+    box(x,0,z,.3,h*.4,.3,0x594d47);
+    for(let j=0;j<3;j++)cone(x,h*(.18+j*.20),z,h*(.31-j*.055),h*(.55-j*.035),j===2?0x446959:0x345347,5);
+  }
+  box(0,0,5,5,.06,40,0xb49e8a);
+  box(0,.015,7,28,.065,3.6,0xb49e8a);
+  // Reflecting pool and inset courtyard stonework.
+  box(0,.06,19,10,.14,7,0xc7b8a8);
+  box(0,.205,19,9.3,.04,6.3,0x659a9e);
+  for(let i=0;i<38;i++)box((random()-.5)*8.4,.25,16.1+random()*5.8,.2+random(),.006,.035,0xb1ccc0);
+  for (const side of [-1,1]) {
+    const x=side*11,z=14,accent=side<0?0x9ce6e4:0xffcb87;
+    box(x,0,z,9,.4,8,0x897f77);
+    box(x,.4,z,8,3.8,6.6,0x34434a);
+    box(x,1,z-3.34,7.55,2.68,.1,side<0?0x7cb8bd:0xbc9c79);
+    for(let j=-3;j<=3;j++) box(x+j,.7,z-3.47,.13,3.3,.24,0x424d50);
+    box(x,4,z,9.2,.4,7.8,0xc5bcac);
+    box(x,4.41,z,8.9,.1,7.6,accent);
+    box(x,.4,z-4,4,.18,2,0xb0aba0);
+    for(let j=0;j<7;j++)box(x-3+j,4.5,z+.4,.25,.65,3.3,0x687477);
+    // A helix over GeneVISTA and a stepped beacon over ResistMap.
+    if(side<0) {
+      for(let j=0;j<28;j++){
+        const a=j*.34,dx=Math.cos(a)*.92,dz=Math.sin(a)*.92;
+        for(const s of [-1,1])box(x+s*dx,4.7+j*.1,z+s*dz,.27,.20,.27,s>0?accent:0xddbaff);
+      }
+    } else {
+      for(let j=0;j<4;j++)box(x,4.6+j*.6,z,2.8-j*.52,.45,2.8-j*.52,accent);
+    }
+    for(let j=0;j<6;j++){
+      const pz=-11+j*5.3;
+      box(side*3.1,0,pz,.18,1.3,.18,0x544e4d);
+      box(side*3.1,1.3,pz,.32,.22,.32,0xffe3a1);
+    }
+    for(let j=0;j<4;j++){
+      const tx=side*(17+j%2*2.8),tz=-5+j*8;
+      box(tx,0,tz,.56,3,.56,0x685444);
+      cone(tx,1.4,tz,2.7,6,0x486957);
+      cone(tx,3.6,tz,1.9,5,0x4c7961);
+    }
+  }
+  return new Float32Array(vertices);
+}
