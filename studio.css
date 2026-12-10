@@ -67,3 +67,6 @@
   html {scroll-behavior:auto}
   .identity>a,.pipeline span {animation:none; transform:none; transition:none}
 }
+
+.hero {position:relative; isolation:isolate}
+.world {position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none}

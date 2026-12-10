@@ -1,3 +1,4 @@
+import { mountWorld } from './world.js';
 import {loadContent,applyContent} from './content.js';
 import { researchSection } from './research.js';
 import { projectsSection } from './projects.js';
@@ -11,3 +12,4 @@ document.querySelector('#sections').innerHTML=researchSection()+projectsSection(
 document.querySelector('#year').textContent=new Date().getFullYear();
 try { applyContent(await loadContent()); } catch(error) { console.error(error); }
 initializeMotion();
+mountWorld(document.getElementById('home'));
