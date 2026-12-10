@@ -25,9 +25,10 @@ export function initializeMotion() {
       const value = fraction.toFixed(3);
       if (value === item.previous) continue;
       item.previous = value;
-      // Transform only the section currently receding.
-      item.page.firstElementChild.style.transform = fraction
-        ? 'perspective(1300px) translateZ(' + (-60 * fraction) + 'px) rotateX(' + (2 * fraction) + 'deg)'
+      const layer = item.page;
+      layer.style.opacity = fraction ? String(1 - fraction) : '';
+      layer.style.transform = fraction
+        ? 'perspective(1300px) translateZ(' + (-68 * fraction) + 'px) rotateX(' + (2 * fraction) + 'deg)'
         : '';
     }
   }
@@ -36,15 +37,16 @@ export function initializeMotion() {
   }
   function measure() {
     const origin = main.getBoundingClientRect().top + scrollY;
-    const travel = Math.min(220, Math.max(80, innerHeight * .22));
     const heights = pages.map(page => page.offsetHeight);
     let top = origin;
     layout = pages.map((page,index) => {
       const pin = Math.min(0, innerHeight - heights[index]);
-      const distance = index === pages.length - 1 || preference.matches ? 0 : travel;
+      // The incoming top edge traverses the outgoing page's visible height.
+      const distance = index === pages.length - 1 || preference.matches ? 0 : Math.min(heights[index], innerHeight);
       page.style.setProperty('--pin', pin + 'px');
       page.parentElement.style.setProperty('--travel', distance + 'px');
-      page.firstElementChild.style.transform = '';
+      page.style.transform = '';
+      page.style.opacity = '';
       const item = {page, top, start: top - pin, travel: distance || Infinity};
       top += heights[index];
       return item;
