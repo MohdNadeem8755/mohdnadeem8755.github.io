@@ -1,18 +1,18 @@
 const projects = [
   {
     name: 'GeneVISTA', kind: 'Genomic variant interpretation', theme: 'variant',
-    question: 'Ek genetic variant ki classification waqt ke saath kaise badli?',
-    summary: 'GeneVISTA mein researcher ClinVar ki classification history dekh sakta hai, ClinGen ka gene–disease evidence padh sakta hai aur five-class model ke estimates compare kar sakta hai.',
+    question: 'How has the interpretation of a genetic variant changed over time?',
+    summary: 'Follow a variant’s classification history in ClinVar, examine expert gene–disease evidence from ClinGen, and compare the model’s estimates for five annotation classes.',
     steps: [['ClinVar', 'Recorded history'], ['ClinGen', 'Curated evidence'], ['Model', 'Class estimates']],
-    detail: 'FastAPI aur SQLite research records serve karte hain. React interface mein recorded classification, expert evidence aur model estimate alag views mein dikhte hain.',
+    detail: 'FastAPI serves research records from SQLite. The React interface gives recorded classifications, expert evidence, and model estimates their own views so readers can trace each result to its source.',
     url: 'https://github.com/MohdNadeem8755/GeneVISTA-AI-Powered-Genomic-Variant-Interpretation-Disease-Prediction-Platform'
   },
   {
     name: 'ResistMap AI', kind: 'Antimicrobial resistance surveillance', theme: 'resistance',
-    question: 'Alag bacterial cohorts mein resistance patterns kaise compare hote hain?',
-    summary: 'Hindi aur English research dashboard chaar bacterial species ke development results ek jagah dikhata hai. Researcher cohort explore kar sakta hai, model evaluation dekh sakta hai aur report export kar sakta hai.',
+    question: 'How do resistance patterns vary across bacterial cohorts?',
+    summary: 'The bilingual dashboard brings together development results for four bacterial species. Researchers can explore a cohort, review model performance, and export a report.',
     steps: [['Cohort', 'Sample records'], ['Compare', 'Model evaluation'], ['Review', 'Dashboard report']],
-    detail: 'Independent validation abhi pending hai. Dashboard development results aur validation status saath dikhata hai, taaki reader har result ko uske cohort ke context mein samajh sake.',
+    detail: 'Independent validation is pending. Each evaluation is shown alongside its cohort and validation status so readers can see which data support the result.',
     url: 'https://github.com/MohdNadeem8755/Resistmap_AI'
   }
 ];

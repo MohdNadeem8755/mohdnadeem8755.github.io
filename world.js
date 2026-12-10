@@ -1,8 +1,8 @@
 import {buildCampus} from './campus-mesh.js';
 
 const stations = [
-  {x:-11, name:'GeneVISTA', field:'Genomic interpretation lab', story:'Yahan ek variant ki ClinVar history, ClinGen evidence aur model ke class estimates explore kar sakte ho. Teenon views researcher ko classification ke peeche ki reasoning samajhne mein help karte hain.', repo:'GeneVISTA-AI-Powered-Genomic-Variant-Interpretation-Disease-Prediction-Platform'},
-  {x:11, name:'ResistMap AI', field:'AMR surveillance lab', story:'Cohorts compare karo aur dekho ki antimicrobial resistance models ko kaise evaluate kiya gaya. Hindi–English dashboard mein development results aur pending independent validation ka status saath milta hai.', repo:'Resistmap_AI'}
+  {x:-11, name:'GeneVISTA', field:'Genomic interpretation lab', story:'Trace how a genetic variant was classified over time. Compare its ClinVar record with curated ClinGen evidence and the model’s estimates for five annotation classes.', repo:'GeneVISTA-AI-Powered-Genomic-Variant-Interpretation-Disease-Prediction-Platform'},
+  {x:11, name:'ResistMap AI', field:'AMR surveillance lab', story:'Explore antimicrobial resistance data across bacterial cohorts. The dashboard shows each model’s development results alongside its independent validation status.', repo:'Resistmap_AI'}
 ];
 
 function createRenderer(canvas) {
