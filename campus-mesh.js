@@ -1,6 +1,7 @@
 // Static, flat-shaded landscape. All geometry is uploaded in a single vertex buffer.
 export function buildCampus() {
   const vertices = [];
+  const glass = [];
   let seed = 5381;
   function random() {seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296;}
   function face(a,b,c,color,shade=1) {
@@ -46,8 +47,19 @@ export function buildCampus() {
   for (const side of [-1,1]) {
     const x=side*11,z=14,accent=side<0?0x9ce6e4:0xffcb87;
     box(x,0,z,9,.4,8,0x897f77);
-    box(x,.4,z,8,3.8,6.6,0x34434a);
-    box(x,1,z-3.34,7.55,2.68,.1,side<0?0x7cb8bd:0xbc9c79);
+    // The glazed facade has real interior depth, lit plinths and a dark rear wall.
+    box(x,.4,z+3.2,8,3.8,.22,0x354656);
+    for(const edge of [-1,1])box(x+edge*3.94,.4,z,.16,3.8,6.5,0x536777);
+    box(x,.4,z,7.8,.12,6.4,0x98b4bf);
+    for(const offset of [-2,0,2]) {
+      box(x+offset,.52,z,.95,.5,1,0x506370);
+      cone(x+offset,1.02,z,.45,1.45,accent,6);
+      box(x+offset,2.9,z+2.98,1.43,.08,.16,accent);
+    }
+    const front=z-3.36;
+    const tint=side<0?[.50,.86,.94]:[.69,.70,.98];
+    for(const [dx,y] of [[-3.9,.55],[3.9,.55],[3.9,3.97],[-3.9,.55],[3.9,3.97],[-3.9,3.97]])
+      glass.push(x+dx,y,front,...tint);
     for(let j=-3;j<=3;j++) box(x+j,.7,z-3.47,.13,3.3,.24,0x424d50);
     box(x,4,z,9.2,.4,7.8,0xc5bcac);
     box(x,4.41,z,8.9,.1,7.6,accent);
@@ -74,5 +86,5 @@ export function buildCampus() {
       cone(tx,3.6,tz,1.9,5,0x4c7961);
     }
   }
-  return new Float32Array(vertices);
+  return {solid:new Float32Array(vertices),glass:new Float32Array(glass)};
 }

@@ -36,3 +36,33 @@
 .campus {background:radial-gradient(circle at 69% 27%,#fff3ce 0 2.5%,#ffdcc09c 2.7%,transparent 11%),linear-gradient(172deg,#53678b 0%,#ac93a4 33%,#e7bca5 53%,#c3a39c 70%,#757078 100%)}
 .campus-title:before {content:'';position:absolute;z-index:-1;inset:-22% -25%;background:radial-gradient(ellipse at 36% 56%,#141c27b3,transparent 72%);pointer-events:none}
 @media(pointer:coarse),(max-width:760px){.controls-hint{display:block;top:18px;bottom:auto;left:13px;transform:none;font-size:0;padding:6px 9px}.controls-hint:after{content:'Arrows to walk · Drag to look';font-size:10px}}
+
+/* Frosted surfaces share the blue-green light of the valley. */
+:root {
+  --bg:#0c1b24; --surface:#203743; --text:#f0f9fa; --muted:#c3d8df;
+  --line:#82c5cc40; --lime:#a3eee5;
+  --glass:linear-gradient(128deg,rgba(114,182,189,.18),rgba(22,45,61,.64) 58%,rgba(105,132,172,.14));
+}
+body {background:#0c1b24}
+.header {background:linear-gradient(105deg,#12313be8,#172238ef);border-color:var(--line)}
+.campus {background:radial-gradient(circle at 69% 26%,#fff9e3 0 2.5%,#ecf5ed99 2.7%,transparent 12%),linear-gradient(168deg,#52758f,#9abec6 36%,#dedbd1 56%,#9aabb8 77%,#637a88)}
+.campus-title {padding:clamp(18px,2.5vw,36px);border:1px solid #efffff59;border-radius:22px;background:linear-gradient(125deg,#163140bb,#17243580);box-shadow:inset 0 1px 0 #ffffff38,0 16px 40px #08182030;backdrop-filter:blur(9px)}
+.campus-title:before {display:none}
+.campus-title em,.lab-kind {color:#adf5e8}
+.enter,.inspect {background:linear-gradient(135deg,#d2fff0,#a8dfed);color:#102e38;box-shadow:inset 0 1px 0 white}
+.waypoints span,.controls-hint,.leave,.pad button,.campus-actions a,.lab-info {
+  border:1px solid #dbfbff65;background:linear-gradient(130deg,#274655dd,#19283bd9);
+  color:#eafcff;backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 #fff2
+}
+.lab-info::backdrop {background:#061b28a6;backdrop-filter:blur(4px)}
+.depth-page {background:radial-gradient(ellipse at 9% 0%,#234d55,transparent 51%),radial-gradient(ellipse at 100% 89%,#29364d,transparent 60%),#0c1b24}
+.depth-page>section:not(.campus):not(.contact),.depth-page>.extra-projects {background-color:transparent}
+.research-card,.experience article,.certificate,.managed-card,.empty-content,.update-card {
+  background:var(--glass);border:1px solid #afebee42;box-shadow:inset 0 1px 0 #efffff18,0 12px 34px #05192038;border-radius:16px
+}
+.research-diagram {background-color:#1c333d80}
+.tag {background:#9ad6df10;border-color:#a9dce344}
+.depth-page>.contact,.band {background:linear-gradient(115deg,#b4e6dc,#b7d7e7)}
+.outline {color:var(--text);border-color:var(--line)}
+@media(max-width:600px){.campus-title{left:14px;bottom:18px;padding:18px}.campus-title h1{font-size:60px}.campus-title p{font-size:9px}.campus-actions{gap:9px}}
+@supports not (backdrop-filter:blur(1px)){.campus-title,.lab-info,.controls-hint{background:#203642ed}}

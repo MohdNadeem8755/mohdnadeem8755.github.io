@@ -28,26 +28,33 @@ function createRenderer(canvas) {
       tone=color;distanceToEye=length(p);
     }`);
   attach(gl.FRAGMENT_SHADER,`precision mediump float;
-    varying vec3 tone; varying float distanceToEye;
+    varying vec3 tone; varying float distanceToEye; uniform float opacity;
     void main(){float fog=smoothstep(16.,110.,distanceToEye)*.78;
-      gl_FragColor=vec4(mix(tone,vec3(.72,.61,.66),fog),1.);}
+      gl_FragColor=vec4(mix(tone,vec3(.62,.72,.80),fog),opacity);}
     `);
   gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const mesh=buildCampus(),buffer=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,buffer); gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);
+  const geometry=new Float32Array(mesh.solid.length+mesh.glass.length);
+  geometry.set(mesh.solid);geometry.set(mesh.glass,mesh.solid.length);
+  gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,geometry,gl.STATIC_DRAW);
   ['position','color'].forEach((name,i)=>{
     const loc=gl.getAttribLocation(program,name);
     gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,24,i*12);
   });
   const uniform=name=>gl.getUniformLocation(program,name);
-  const eye=uniform('eye'),angles=uniform('angles'),aspect=uniform('aspect');
+  const eye=uniform('eye'),angles=uniform('angles'),aspect=uniform('aspect'),opacity=uniform('opacity');
   gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
   return (camera,w,h)=>{
     gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(eye,camera.x,camera.y,camera.z);gl.uniform2f(angles,camera.yaw,camera.pitch);
-    gl.uniform1f(aspect,w/h);gl.drawArrays(gl.TRIANGLES,0,mesh.length/6);
+    gl.uniform1f(aspect,w/h);
+    gl.uniform1f(opacity,1);gl.drawArrays(gl.TRIANGLES,0,mesh.solid.length/6);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);gl.uniform1f(opacity,.32);
+    gl.drawArrays(gl.TRIANGLES,mesh.solid.length/6,mesh.glass.length/6);
+    gl.depthMask(true);gl.disable(gl.BLEND);
   };
 }
 
